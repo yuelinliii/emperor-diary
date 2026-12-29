@@ -560,7 +560,7 @@ const G=$('gate');G.dataset.live=1;
 function enter(){if(G.hidden||G.classList.contains('open'))return;$('gbig').textContent=(str(info.who,10).trim()||'皇上')+'駕到';$('gsub').textContent=reign(now());setTimeout(openG,reduce.matches?500:1500)}
 function openG(){if(G.classList.contains('open'))return;G.classList.add('open');gong();const d=new Date();if(d.getHours()<5)d.setDate(d.getDate()-1);ls('gate',d.toDateString());setTimeout(()=>G.hidden=true,reduce.matches?0:1600)}
 G.onclick=()=>{if(!$('crown').open&&!$('edict').open)openG()};
-function arrive(){if(came||!((ready&&got)||lock))return;came=true;if(!G.hidden&&can()&&!info.crowned){$('gbig').textContent='吉時已到';$('gsub').textContent=`恭請${str(info.who,10).trim()||'新君'}登基`;setTimeout(()=>crown(),reduce.matches?0:900)}else enter()}
+function arrive(){if(came||!((ready&&got)||lock))return;came=true;if(!G.hidden&&can()&&!info.crowned&&YM.role()==='king'){$('gbig').textContent='吉時已到';$('gsub').textContent=`恭請${str(info.who,10).trim()||'新君'}登基`;setTimeout(()=>crown(),reduce.matches?0:900)}else enter()}
 setTimeout(()=>{if(!came){came=true;enter()}},5000);
 
 const RO='你目前只能看，不能打卡。請重新登入再試。';
