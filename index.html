@@ -5,7 +5,7 @@
 <title>皇帝用膳日記</title>
 <meta name="description" content="宮廷風的三餐打卡日記">
 <meta name="robots" content="noindex">
-<meta name="build" content="20261230-0008-e10cb737">
+<meta name="build" content="20261230-0034-abcb5ee9">
 <meta name="theme-color" content="#143a5c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -199,7 +199,12 @@ button[aria-pressed=true]{background:var(--red);color:var(--on)}
 .yard button,.yard .pic{background:var(--rag);border:1.5px solid var(--thread);border-radius:3px;font-size:15px;font-weight:400;padding:0 12px;color:inherit}.yard button[aria-pressed=true]{background:light-dark(#6f644e,#7a6f58);color:#fff}
 .scrap .more2{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.scrap input[type=text]{flex:1 1 150px;width:auto;height:44px;border-radius:3px;border-color:var(--thread);background:var(--rag);color:inherit}
 .yard .pic{position:relative;min-height:44px;display:grid;place-items:center;cursor:pointer}.yard .pic input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
-.yard .shot{padding:0;width:56px;height:56px;min-height:0;overflow:hidden}.yard .shot img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.5) saturate(.45) contrast(.9)}.yard .shot.big{width:100%;height:auto;flex-basis:100%}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:1 1 170px}.bowl+.ctl input[type=text],.tape+.ctl input[type=text]{flex-basis:100%}
+.yard .bowl{padding:0;border:0;background:none;width:118px;height:92px;min-height:0;flex:none}.bowl svg{width:118px;height:92px;overflow:visible}
+.yard .tape{position:relative;padding:7px;border:0;border-radius:1px;background:#d8c49c;box-shadow:1px 2px 0 #0003;width:92px;height:92px;min-height:0;flex:none;transform:rotate(-2deg);overflow:visible}.tape img{width:100%;height:100%;object-fit:cover;display:block;font-size:12px}.tape.cut img{object-fit:contain}
+.tape::before{content:"";position:absolute;top:-7px;left:50%;width:36px;height:15px;margin-left:-18px;background:#efe6cfcc;transform:rotate(-5deg);box-shadow:0 1px 1px #0002}
+.rags{margin-top:20px}.rags h3{font-size:18px;margin-bottom:14px;font-weight:700}.rags>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:18px 12px}.rags figure{margin:0;display:grid;justify-items:center;gap:6px;font-size:13px;line-height:1.35;text-align:center}.rags figure:nth-child(even) .tape{transform:rotate(2.5deg)}.rags .pi{font-size:15px}
+#view.poor figure img{border-color:#c4ab7c;outline:2px dashed #8b7347;outline-offset:-6px;background:#d8c49c;border-radius:0}#view.poor .cut{background:#d8c49c}#view.poor figcaption{font:400 16px/1.5 "Noto Sans TC","PingFang TC",sans-serif}
 .pi{color:light-dark(#b3150d,#ff7d66);font:700 20px/1.2 var(--kai);transform:rotate(-3deg);display:inline-block}.scrap .pi{padding-inline:4px}
 .gulf{display:grid;grid-template-columns:minmax(0,1fr) 104px;margin-top:20px;align-items:end;gap:12px}
 .sky{background:#f7c325;color:#2b1004;border:6px solid #e2a51d;outline:3px solid #a91d17;outline-offset:-3px;border-radius:12px;padding:16px 18px 18px;font-family:var(--kai);font-weight:700}.sky b{display:block;font-size:clamp(64px,17vw,116px);line-height:1;color:#a91d17}.sky span{font-size:clamp(20px,4.6vw,28px);line-height:1.3;display:block;overflow-wrap:anywhere}
@@ -211,10 +216,11 @@ button[aria-pressed=true]{background:var(--red);color:var(--on)}
     <g fill="#ece5d6" stroke="#9d927d" stroke-width="3"><path d="M604 0h20v34h-20ZM976 0h20v34h-20ZM540 28h20v38h-20ZM1040 28h20v38h-20ZM476 56h22v42h-22ZM1102 56h22v42h-22ZM410 84h24v46h-24ZM1166 84h24v46h-24Z"/><path d="M614 12 550 40 487 68 422 98M986 12l64 28 63 28 65 30" fill="none" stroke="#ece5d6" stroke-width="8"/></g>
     <g transform="translate(800 160)"><ellipse cx="2" cy="56" rx="38" ry="7" fill="#5b5242" opacity=".5"/><path d="M-30 56q0-34 18-40h24q18 6 18 40Z" fill="#27415a"/><path d="M12 16q18 6 18 40H14q4-22-2-40Z" fill="#1c3146"/><rect x="-9" y="26" width="18" height="17" fill="#6d5a3a" stroke="#927b50" stroke-width="2"/><circle cx="0" cy="2" r="15" fill="#eec79c"/><path d="M6-11q12 5 7 22Q6 10 6-11Z" fill="#d9a878"/><path d="M-18-6q0-9 6-9h24q6 0 6 9-18 6-36 0Z" fill="#2a2018"/><path d="M-11-15q11-13 22 0Z" fill="#a5483c"/><circle cx="0" cy="-23" r="3" fill="#b9b2a0"/><path d="M8-14q18-4 24 8" fill="none" stroke="#4f6b5a" stroke-width="4" stroke-linecap="round"/>
       <g class="min-face" stroke="#2a1c12" stroke-width="2" fill="none" stroke-linecap="round"><g class="m-sad"><path d="M-9 0l6 2M9 0 3 2M-4 10q4-4 8 0"/><circle cx="-6" cy="4" r="1.4" fill="#2a1c12"/><circle cx="6" cy="4" r="1.4" fill="#2a1c12"/></g><g class="m-ok"><path d="M-9 4q3-3 6 0M3 4q3-3 6 0M-4 8q4 4 8 0"/></g></g>
-      <path d="M-13 44h26q-3 11-13 11T-13 44Z" fill="#8a6a45" stroke="#5d4529" stroke-width="2"/><path d="M4 45l-3 5 3 3" stroke="#4a3620" stroke-width="1.6" fill="none"/></g></svg>
+      <image id="ragfood" x="-24" y="12" width="48" height="36" preserveAspectRatio="xMidYMax meet"/><path d="M-13 44h26q-3 11-13 11T-13 44Z" fill="#8a6a45" stroke="#5d4529" stroke-width="2"/><path d="M4 45l-3 5 3 3" stroke="#4a3620" stroke-width="1.6" fill="none"/></g></svg>
     <p class="up" id="up">皇上在上</p><p class="murmur" id="murmur"></p></div>
   <h2>臣的伙食</h2><p class="lead" id="lead"></p>
   <div class="scraps" id="scraps"></div>
+  <div class="rags" id="rags" hidden><h3>臣的粗食簿</h3><div id="ragl"></div></div>
   <div class="gulf"><div class="sky"><span id="kname"></span><b id="kn">0</b><span id="kl"></span></div><div class="mud"><b id="mn">0</b> 餐<br><span id="ml"></span></div></div>
   <p class="moral" id="moral"></p>
 </section>
@@ -536,38 +542,39 @@ async function cutout(src,sel){
  ag.globalCompositeOperation='source-in';ag.drawImage(img,bx,by,bw,bh,0,0,a.width,a.height);
  const o=canvas(a.width+pad*2,a.height+pad*2),og=o.getContext('2d');for(let i=0;i<28;i++){const t=i/28*Math.PI*2;og.drawImage(wh,pad+Math.cos(t)*(pad-1),pad+Math.sin(t)*(pad-1))}og.drawImage(wh,pad,pad);og.drawImage(a,pad,pad);
  const enc=t=>new Promise(r=>o.toBlob(r,t,.88));let b=await enc('image/webp');if(b?.type!=='image/webp')b=await enc('image/png');return b}
-function carve(d,m,id,file,sel,loud){return line=line.then(async()=>{
- if(!assets||!can()||!pics(rec(d,m)).includes(id))return;work=id;YM.hold(1);if($('view').open)frame();let bad='',src='';
+const own2=w=>w==='s'?{get:srec,put:ssave,name:FOOD}:{get:rec,put:save,name:NM};
+function carve(d,m,id,file,sel,loud,w){const X=own2(w);return line=line.then(async()=>{
+ if(!assets||!can()||!pics(X.get(d,m)).includes(id))return;work=id;YM.hold(1);if($('view').open)frame();let bad='',src='';
  try{src=file?URL.createObjectURL(file):YM.pic(id);const b=await cutout(src,sel);if(!b)bad='看不出主體是哪個，可以按「自己框食物」';
-  else{const up=await assets.upload(b,{type:b.type}),r=rec(d,m);if(r&&pics(r).includes(id)&&can()){const was=cuts(r)[id];save(d,m,{...r,c:{...cmap(r),[id]:up.id}});if(was)purge([was]);speak('擺盤完成')}else purge([up.id],0)}}
+  else{const up=await assets.upload(b,{type:b.type}),r=X.get(d,m);if(r&&pics(r).includes(id)&&can()){const was=cuts(r)[id];X.put(d,m,{...r,c:{...cmap(r),[id]:up.id}});if(was)purge([was]);if(w!=='s')speak('擺盤完成')}else purge([up.id],0)}}
  catch(e){console.warn('cutout',e?.message||e?.code);bad=UPERR[e?.code]||'這台裝置沒辦法摳圖，先用原圖'}
  finally{if(file)URL.revokeObjectURL(src)}
- work='';YM.hold(-1);if(bad&&loud)toast(bad);vl=vl.map(v=>({...v,r:rec(v.r.date,v.r.meal)||v.r}))})}
+ work='';YM.hold(-1);if(bad&&loud)toast(bad);vl=vl.map(v=>({...v,r:own2(v.w).get(v.r.date,v.r.meal)||v.r}))})}
 /* 真正刪檔前留時間給「收回」，還有紀錄在用就不刪 */
-const purge=(ids,ms=9000)=>{if(ids.length&&assets)setTimeout(()=>{for(const id of ids)if(!Object.values(recs).some(r=>all4(r).includes(id)))assets.delete(id).catch(()=>{})},ms)};
-const shots=()=>Object.values(recs).filter(r=>r.s==='ate'&&NM[r.meal]&&pics(r).length).sort((a,b)=>(b.date+'dlb'.indexOf(b.meal)>a.date+'dlb'.indexOf(a.meal)?1:-1)).flatMap(r=>pics(r).map(id=>({id,r})));
+const purge=(ids,ms=9000)=>{if(ids.length&&assets)setTimeout(()=>{for(const id of ids)if(![...Object.values(recs),...Object.values(sr)].some(r=>all4(r).includes(id)))assets.delete(id).catch(()=>{})},ms)};
+const shots=w=>Object.values(w==='s'?sr:recs).filter(r=>r.s==='ate'&&NM[r.meal]&&pics(r).length).sort((a,b)=>(b.date+'dlb'.indexOf(b.meal)>a.date+'dlb'.indexOf(a.meal)?1:-1)).flatMap(r=>pics(r).map(id=>({id,r,w})));
 let ak='';
 function album(){const L=shots().filter(x=>String(x.r.date).startsWith(mon)),k=L.map(x=>x.id+x.r.date+x.r.meal+(cuts(x.r)[x.id]||'')).join();$('album').hidden=!L.length;if(ak===k)return;ak=k;
  $('shots').replaceChildren(...L.map(({id,r})=>{const b=document.createElement('button'),i=document.createElement('i'),g=new Image(),t=document.createElement('span'),c=cuts(r)[id];b.className=c?'cut':'';g.src=YM.pic(c||id);g.alt='照片載入不了';g.loading='lazy';i.append(g);t.textContent=`${+r.date.slice(8)}日 ${NM[r.meal]}`;b.append(i,t);b.onclick=()=>look(id);return b}))}
 let raw=false,lasso=null,work='';
-function look(id){raw=false;lasso=null;vl=shots();vi=Math.max(0,vl.findIndex(x=>x.id===id));if(!vl.length)return;frame();if(!$('view').open)$('view').showModal();$('vend').focus()}
-function frame(){const{id,r:old}=vl[vi],r=rec(old.date,old.meal)||old,t=split(r.t).join('、'),c=cuts(r)[id],show=c&&!raw&&!lasso,busyNow=work===id,ed=assets&&can();
- const src=YM.pic(show?c:id);if($('vimg').getAttribute('src')!==src)$('vimg').src=src;$('vimg').className=show?'cut':'';$('vimg').alt=md(r.date)+NM[r.meal]+'的照片';
+function look(id,w){raw=false;lasso=null;vl=shots(w);$('view').classList.toggle('poor',w==='s');vi=Math.max(0,vl.findIndex(x=>x.id===id));if(!vl.length)return;frame();if(!$('view').open)$('view').showModal();$('vend').focus()}
+function frame(){const{id,r:old,w}=vl[vi],X=own2(w),r=X.get(old.date,old.meal)||old,t=split(r.t).join('、'),c=cuts(r)[id],show=c&&!raw&&!lasso,busyNow=work===id,ed=assets&&can()&&(w!=='s'||mine());
+ const src=YM.pic(show?c:id);if($('vimg').getAttribute('src')!==src)$('vimg').src=src;$('vimg').className=show?'cut':'';$('vimg').alt=md(r.date)+X.name[r.meal]+'的照片';
  $('stage').className=(lasso?'pick ':'')+(busyNow?'work':'');$('rect').hidden=!lasso?.w;
- $('vcap').textContent=busyNow?'御廚正在摳圖，請稍候':lasso?'用手指框住食物':`${reign(r.date)}，${NM[r.meal]}${t||VT[r.v]?'\n':''}${t}${VT[r.v]?`（${VT[r.v]}）`:''}`;
+ $('vcap').textContent=busyNow?(w==='s'?'自己動手摳，請稍候':'御廚正在摳圖，請稍候'):lasso?'用手指框住食物':w==='s'?`${md(r.date)}，${FOOD[r.meal]}${t?'\n'+t:''}${PI[r.j]?`\n御批：${PI[r.j]}`:''}`:`${reign(r.date)}，${NM[r.meal]}${t||VT[r.v]?'\n':''}${t}${VT[r.v]?`（${VT[r.v]}）`:''}`;
  $('vprev').disabled=vi===0;$('vnext').disabled=vi===vl.length-1;$('vprev').hidden=$('vnext').hidden=vl.length<2;
  $('vtools').hidden=!ed;$('vcut').textContent=c?'改用原圖':'摳出主體';$('vpick').textContent=lasso?'取消框選':'自己框食物';for(const b of $('vtools').children)b.disabled=busyNow}
-$('vimg').onclick=()=>{const{id,r}=vl[vi];if(!lasso&&work!==id&&cuts(rec(r.date,r.meal))[id]){raw=!raw;frame()}};
-$('vcut').onclick=async()=>{const{id,r:{date:d,meal:m}}=vl[vi],r=rec(d,m),c=cuts(r)[id];if(!r)return;if(c){save(d,m,{...r,c:{...cmap(r),[id]:'no'}});purge([c]);frame();return toast('改用原圖了')}raw=false;lasso=null;await carve(d,m,id,null,null,1);if($('view').open)frame()};
+$('vimg').onclick=()=>{const{id,r,w}=vl[vi];if(!lasso&&work!==id&&cuts(own2(w).get(r.date,r.meal))[id]){raw=!raw;frame()}};
+$('vcut').onclick=async()=>{const{id,w,r:{date:d,meal:m}}=vl[vi],X=own2(w),r=X.get(d,m),c=cuts(r)[id];if(!r)return;if(c){X.put(d,m,{...r,c:{...cmap(r),[id]:'no'}});purge([c]);frame();return toast('改用原圖了')}raw=false;lasso=null;await carve(d,m,id,null,null,1,w);if($('view').open)frame()};
 $('vpick').onclick=()=>{lasso=lasso?null:{};frame()};
 {const S=$('stage'),pt=e=>{const b=$('vimg').getBoundingClientRect();return[Math.min(1,Math.max(0,(e.clientX-b.left-12)/(b.width-24))),Math.min(1,Math.max(0,(e.clientY-b.top-12)/(b.height-24)))]};
  const put2=()=>{const b=$('vimg'),w=b.offsetWidth-24,h=b.offsetHeight-24;Object.assign($('rect').style,{left:12+lasso.x*w+'px',top:12+lasso.y*h+'px',width:lasso.w*w+'px',height:lasso.h*h+'px'});$('rect').hidden=false};
  S.onpointerdown=e=>{if(!lasso||work)return;e.preventDefault();S.setPointerCapture(e.pointerId);const[x,y]=pt(e);lasso={x0:x,y0:y,x,y,w:0,h:0,on:1}};
  S.onpointermove=e=>{if(!lasso?.on)return;const[x,y]=pt(e);Object.assign(lasso,{x:Math.min(x,lasso.x0),y:Math.min(y,lasso.y0),w:Math.abs(x-lasso.x0),h:Math.abs(y-lasso.y0)});put2()};
- S.onpointerup=async()=>{if(!lasso?.on)return;const b=lasso;if(b.w<.06||b.h<.06){lasso={};return frame()}const{id,r}=vl[vi];lasso=null;raw=false;await carve(r.date,r.meal,id,null,b,1);if($('view').open)frame()};S.onpointercancel=()=>{if(lasso)lasso={};frame()}}
+ S.onpointerup=async()=>{if(!lasso?.on)return;const b=lasso;if(b.w<.06||b.h<.06){lasso={};return frame()}const{id,r,w}=vl[vi];lasso=null;raw=false;await carve(r.date,r.meal,id,null,b,1,w);if($('view').open)frame()};S.onpointercancel=()=>{if(lasso)lasso={};frame()}}
 $('vprev').onclick=()=>{if(vi>0){vi--;raw=false;lasso=null;frame()}};$('vnext').onclick=()=>{if(vi<vl.length-1){vi++;raw=false;lasso=null;frame()}};$('vend').onclick=()=>$('view').close();
 $('view').onkeydown=e=>{if(e.key==='ArrowLeft')$('vprev').click();if(e.key==='ArrowRight')$('vnext').click()};$('view').onclick=e=>{if(e.target===$('view'))$('view').close()};
-$('vdel').onclick=()=>{const{id,r}=vl[vi],x=rec(r.date,r.meal);$('view').close();if(!x||!can())return;const c=cuts(x)[id],back=save(r.date,r.meal,{...x,p:pics(x).filter(y=>y!==id)});purge(c?[id,c]:[id]);toast('照片拿掉了',back)};
+$('vdel').onclick=()=>{const{id,r,w}=vl[vi],X=own2(w),x=X.get(r.date,r.meal);$('view').close();if(!x||!can())return;const c=cuts(x)[id],back=X.put(r.date,r.meal,{...x,p:pics(x).filter(y=>y!==id)});purge(c?[id,c]:[id]);toast('照片拿掉了',back)};
 {const card=document.querySelector('.meal'),has=e=>assets&&can()&&[...(e.dataTransfer?.types||[])].includes('Files');
  card.ondragover=e=>{if(has(e)){e.preventDefault();card.classList.add('drag')}};card.ondragleave=e=>{if(!card.contains(e.relatedTarget))card.classList.remove('drag')};card.ondrop=e=>{card.classList.remove('drag');if(has(e)){e.preventDefault();take([...e.dataTransfer.files])}};
  addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])];if(f.length&&!document.querySelector('dialog[open]')){e.preventDefault();take(f)}})}
@@ -614,22 +621,27 @@ setTimeout(()=>{if(!came){came=true;enter()}},5000);
 const FOOD={b:'早飯',l:'午飯',d:'晚飯'}, PI={shang:'賞',zhi:'知道了',han:'寒酸'};
 const POST=[[0,'無品，燒火雜役'],[3,'從九品，洗碗官'],[7,'正七品，傳菜官'],[14,'從五品，試毒官'],[30,'正三品，御膳房總管'],[60,'從一品，太子太保'],[100,'正一品，告老還鄉']];
 const crock=q=>`<svg viewBox="0 0 38 30" aria-hidden="true"><path d="M4 11h30q-2 16-15 16T4 11Z" fill="#8a6a45" stroke="#5d4529" stroke-width="1.6"/><path d="M27 12l-4 6 4 4-2 4" fill="none" stroke="#3d2c18" stroke-width="1.4"/>${q==='ate'?'<path d="M8 11q11-9 22 0Z" fill="#e8dfc9"/>':q==='skip'?'<path d="M9 6l20 0" stroke="#8b8069" stroke-width="1.6" stroke-dasharray="2 3"/>':''}</svg>`;
-let sr={},sup='',big='',skey='',sdt=0,sdraft=null;
+let sr={},sup='',skey='',rkey='',sdt=0,sdraft=null;
 const mine=()=>YM.role()==='min', srec=(d,m)=>sr[d+'-'+m], sst=(d,m)=>srec(d,m)?.s||'', scnt=(d,q)=>M.filter(([m])=>sst(d,m)===q).length;
 const spic=r=>pics(r)[0]||'';
-function ssave(d,m,next){const k=d+'-'+m,old=sr[k];if(next)sr[k]={date:d,meal:m,s:next.s,at:str(next.at,5),t:str(next.t,60),j:PI[next.j]?next.j:'',...(spic(next)?{p:[spic(next)]}:{})};else delete sr[k];
+function ssave(d,m,next){const k=d+'-'+m,old=sr[k];if(next)sr[k]={date:d,meal:m,s:next.s,at:str(next.at,5),t:str(next.t,60),j:PI[next.j]?next.j:'',...(spic(next)?{p:[spic(next)],...(Object.keys(cmap(next)).length?{c:cmap(next)}:{})}:{})};else delete sr[k];
  put('staff/'+k,next?sr[k]:null,()=>{if(old)sr[k]=old;else delete sr[k]});draw();return()=>{sdraft=null;ssave(d,m,old&&{...old})}}
 function sflush(){clearTimeout(sdt);if(!sdraft)return;const{d,m,v}=sdraft;sdraft=null;const r=srec(d,m);if(r&&str(r.t,60)!==v.trim())ssave(d,m,{...r,t:v.trim()})}
-const sgone=id=>{if(id&&assets)setTimeout(()=>{if(!Object.values(sr).some(r=>spic(r)===id))assets.delete(id).catch(()=>{})},9000)};
 const runs=f=>{let d=now(),n=0;if(!f(d))d=shift(d,-1);while(f(d)){n++;d=shift(d,-1)}return n};
 const longest=S=>{let k=0,p='',b=0;for(const x of [...new Set(S)].sort()){k=p&&shift(p,1)===x?k+1:1;p=x;b=Math.max(b,k)}return b};
+const ragbowl=u=>`<svg viewBox="0 0 118 92" aria-hidden="true"><ellipse cx="59" cy="86" rx="40" ry="5" fill="#000" opacity=".18"/><path d="M17 50q42-14 84 0Z" fill="#5d4529"/><image href="${u}" x="10" y="0" width="98" height="64" preserveAspectRatio="xMidYMax meet"/><path d="M15 50q44 13 88 0-3 38-44 38T15 50Z" fill="#8a6a45" stroke="#5d4529" stroke-width="2.5"/><path d="M83 55l-9 10 8 7-6 13M31 57l6 8-4 6" fill="none" stroke="#3d2c18" stroke-width="2"/></svg>`;
+function rag(r,id,n,flat){const c=cuts(r)[id],u=YM.pic(c||id),b=document.createElement('button');b.setAttribute('aria-label',n+'照片，點一下放大');b.onclick=()=>look(id,'s');
+ if(c&&!flat&&/^https?:/.test(u)){b.className='bowl';b.innerHTML=ragbowl(u.replace(/[&<>"]/g,x=>`&#${x.charCodeAt(0)};`))}else{b.className='tape'+(c?' cut':'');const g=new Image();g.src=u;g.alt='照片載入不了';g.loading='lazy';b.append(g)}return b}
+function ragbook(){const L=shots('s').filter(x=>String(x.r.date).startsWith(mon)),k=L.map(x=>x.id+x.r.date+x.r.meal+(cuts(x.r)[x.id]||'')+(x.r.j||'')).join();$('rags').hidden=!L.length;
+ const T=[...M].reverse().map(([m])=>srec(sel,m)).find(r=>r&&Object.keys(cuts(r)).length),u=T?YM.pic(Object.values(cuts(T))[0]):'';if($('ragfood').getAttribute('href')!==u){if(u)$('ragfood').setAttribute('href',u);else $('ragfood').removeAttribute('href')}
+ if(rkey===k)return;rkey=k;$('ragl').replaceChildren(...L.map(({id,r})=>{const f=document.createElement('figure'),t=document.createElement('span');t.textContent=`${+r.date.slice(8)}日 ${FOOD[r.meal]}`;f.append(rag(r,id,t.textContent,1),t);if(PI[r.j]){const p=document.createElement('span');p.className='pi';p.textContent=PI[r.j];f.append(p)}return f}))}
 function staff(){
  const t=now(),c=cur(),isT=sel===t,a=scnt(sel,'ate'),ke=st(sel,c)==='ate',me=sst(sel,c)==='ate';
  $('yard').dataset.m=isT?(me?'ok':'sad'):a?'ok':'sad';
  $('up').textContent=(str(info.who,10).trim()||'皇上')+'在上';
  $('murmur').textContent=!ready?'臣在':a===3?'臣今天也吃飽了':!isT?(a?`那天臣吃了${cn(a)}餐`:'那天沒人記得臣'):me?(ke?'謝主隆恩':'臣僭越，先吃了'):sst(sel,c)==='skip'?'臣下餐補上':ke?'皇上用完了，換臣吃':'皇上不急，臣餓了';
  $('lead').textContent=mine()?'沒有傳膳，也沒有試毒，自己盛、自己記。':'皇上可以看看底下的人吃什麼，順手批一筆。';
- const k=[sel,mine(),ready,!!assets,sup,big,JSON.stringify(M.map(([m])=>srec(sel,m)||0))].join('|');
+ const k=[sel,mine(),ready,!!assets,sup,JSON.stringify(M.map(([m])=>srec(sel,m)||0))].join('|');
  if(k!==skey&&!(document.activeElement?.closest?.('#scraps')&&document.activeElement.type==='text')){skey=k;
   $('scraps').replaceChildren(...M.map(([m])=>{
    const r=srec(sel,m)||{},q=r.s||'',n=FOOD[m],on=can(),E=(tag,o={},...k)=>{const e=Object.assign(document.createElement(tag),o);e.append(...k);return e};
@@ -639,21 +651,22 @@ function staff(){
    const btn=(x,f,p)=>{const b=E('button',{textContent:x,disabled:!on,onclick:f});if(p!==undefined)b.setAttribute('aria-pressed',p);return b};
    if(mine()){box.append(E('div',{className:'do'},btn('吃了',()=>smark(m,'ate'),q==='ate'),btn('沒吃',()=>smark(m,'skip'),q==='skip')))}
    else box.append(E('div',{className:'do'}));
-   const more=E('div',{className:'more2'}),id=spic(r);
-   if(q&&mine()){const i=E('input',{type:'text',maxLength:60,value:str(r.t,60),placeholder:q==='ate'?'吃了什麼粗茶淡飯':'為什麼沒吃',autocomplete:'off',disabled:!on});i.id='st-'+m;i.setAttribute('aria-label',n+'內容');i.oninput=()=>{sdraft={d:sel,m,v:i.value};clearTimeout(sdt);sdt=setTimeout(sflush,900)};i.onblur=()=>{sflush();setTimeout(draw)};i.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)i.blur()};more.append(i)}
-   if(id){const g=new Image();g.src=YM.pic(id);g.alt=n+'照片';const b=E('button',{className:'shot'+(big===id?' big':''),onclick:()=>{big=big===id?'':id;draw()}},g);b.setAttribute('aria-label',n+'照片，點一下放大或縮小');more.append(b)}
-   if(q==='ate'&&mine()&&assets&&on){if(sup===sel+m)more.append(E('span',{textContent:'照片傳送中'}));else{const f=E('input',{type:'file',accept:'image/*'});f.id='sf-'+m;f.setAttribute('aria-label',n+'拍照');f.onchange=()=>stake(m,f.files[0]);more.append(E('label',{className:'pic'},id?'換照片':'拍照',f))}}
-   if(q&&mine())more.append(btn('清除',()=>{sdraft=null;sgone(spic(r));toast(n+'清掉了',ssave(sel,m,null))}));
-   if(q==='ate'&&!mine())for(const[j,x]of Object.entries(PI))more.append(btn(x,()=>ssave(sel,m,{...srec(sel,m),j:r.j===j?'':j}),r.j===j));
-   if(PI[r.j])more.append(E('span',{className:'pi',textContent:mine()?'御批：'+PI[r.j]:'已批'}));
-   if(more.childNodes.length)box.append(more);return box}))}
+   const more=E('div',{className:'more2'}),ctl=E('div',{className:'ctl'}),id=spic(r);
+   if(q&&mine()){const i=E('input',{type:'text',maxLength:60,value:str(r.t,60),placeholder:q==='ate'?'吃了什麼粗茶淡飯':'為什麼沒吃',autocomplete:'off',disabled:!on});i.id='st-'+m;i.setAttribute('aria-label',n+'內容');i.oninput=()=>{sdraft={d:sel,m,v:i.value};clearTimeout(sdt);sdt=setTimeout(sflush,900)};i.onblur=()=>{sflush();setTimeout(draw)};i.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)i.blur()};ctl.append(i)}
+   if(id)more.prepend(rag(r,id,n));
+   if(q==='ate'&&mine()&&assets&&on){if(sup===sel+m)ctl.append(E('span',{textContent:'照片傳送中'}));else{const f=E('input',{type:'file',accept:'image/*'});f.id='sf-'+m;f.setAttribute('aria-label',n+'拍照');f.onchange=()=>stake(m,f.files[0]);ctl.append(E('label',{className:'pic'},id?'換照片':'拍照',f))}}
+   if(q&&mine())ctl.append(btn('清除',()=>{sdraft=null;purge(all4(r));toast(n+'清掉了',ssave(sel,m,null))}));
+   if(q==='ate'&&!mine())for(const[j,x]of Object.entries(PI))ctl.append(btn(x,()=>ssave(sel,m,{...srec(sel,m),j:r.j===j?'':j}),r.j===j));
+   if(PI[r.j])ctl.append(E('span',{className:'pi',textContent:mine()?'御批：'+PI[r.j]:'已批'}));
+   if(ctl.childNodes.length)more.append(ctl);if(more.childNodes.length)box.append(more);return box}))}
+ ragbook();
  const inM=(o,q)=>Object.values(o).filter(r=>r.s===q&&String(r.date).startsWith(mon)).length,kn=inM(recs,'ate'),mn=inM(sr,'ate'),days=o=>Object.values(o).filter(r=>r.s==='ate').map(r=>String(r.date));
  $('kname').textContent=full();$('kn').textContent=kn;$('kl').textContent=`${+mon.slice(5)}月御膳，連續 ${runs(d=>cnt(d,'ate'))} 天`;
  $('mn').textContent=mn;$('ml').textContent=`連續 ${runs(d=>scnt(d,'ate'))} 天，${POST.findLast(x=>x[0]<=longest(days(sr)))[1]}`;
  $('moral').textContent=!kn&&!mn?'君臣都還沒開伙。':kn>mn?`皇上比臣多吃了 ${kn-mn} 餐，天經地義。`:kn<mn?`臣竟比皇上多吃 ${mn-kn} 餐，成何體統，請皇上快吃。`:'君臣吃得一樣多，臣惶恐。'}
-function smark(m,s){if(!can()||sst(sel,m)===s)return;sflush();sgone(spic(srec(sel,m)));const n=FOOD[m],back=ssave(sel,m,{s,at:s==='ate'&&sel===now()&&m===cur()?clock():'',t:''});toast(s==='ate'?(scnt(sel,'ate')===3?'三餐都吃了，沒人頒旨':n+'記好了，沒人通報'):n+'記為沒吃',back)}
+function smark(m,s){if(!can()||sst(sel,m)===s)return;sflush();purge(all4(srec(sel,m)));const n=FOOD[m],back=ssave(sel,m,{s,at:s==='ate'&&sel===now()&&m===cur()?clock():'',t:''});toast(s==='ate'?(scnt(sel,'ate')===3?'三餐都吃了，沒人頒旨':n+'記好了，沒人通報'):n+'記為沒吃',back)}
 async function stake(m,f){if(!f||!assets||!can())return;const d=sel;sup=d+m;draw();let bad='';
- try{const b=await shrink(f).catch(()=>{bad='這張照片讀不了，換成 JPG 或 PNG 試試';throw 0}),up=await assets.upload(b,{type:'image/jpeg'}),r=srec(d,m);sup='';if(r?.s==='ate'){sgone(spic(r));ssave(d,m,{...r,p:[up.id]})}else assets.delete(up.id).catch(()=>{})}
+ try{const b=await shrink(f).catch(()=>{bad='這張照片讀不了，換成 JPG 或 PNG 試試';throw 0}),up=await assets.upload(b,{type:'image/jpeg'}),r=srec(d,m);sup='';if(r?.s==='ate'){purge(all4(r));ssave(d,m,{...r,p:[up.id],c:{}});carve(d,m,up.id,f,null,0,'s')}else assets.delete(up.id).catch(()=>{})}
  catch(e){bad=bad||UPERR[e?.code]||'照片沒有傳成功，請再試一次'}
  sup='';draw();if(bad)toast(bad)}
 
@@ -681,7 +694,7 @@ function mark(s,t=''){
  setTimeout(()=>{if(s!=='ate'||!riting||riting===id)toast(s!=='ate'?n+'記為沒吃':cnt(sel,'ate')===3?'三膳俱全，可以用印了':n+'記好了',back)},s==='ate'?2750:0);
 }
 const choose=m=>{flush();document.activeElement===$('txt')&&$('txt').blur();meal=m;react='';draw()};
-const goto=d=>{flush();sflush();big='';sel=d;mon=d.slice(0,7);meal=first(d);react='';draw()};
+const goto=d=>{flush();sflush();sel=d;mon=d.slice(0,7);meal=first(d);react='';draw()};
 const see=e=>e.scrollIntoView({block:'start',behavior:reduce.matches?'auto':'smooth'});
 
 for(const[m]of M)$('dish-'+m).onclick=()=>{const go=!st(sel,m)&&due(sel,m);choose(m);if(go)mark('ate');setTimeout(()=>$('chips').scrollIntoView({block:'nearest',behavior:reduce.matches?'auto':'smooth'}),go?2300:200)};
