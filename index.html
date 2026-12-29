@@ -5,6 +5,7 @@
 <title>皇帝用膳日記</title>
 <meta name="description" content="宮廷風的三餐打卡日記">
 <meta name="robots" content="noindex">
+<meta name="build" content="20261230-0008-e10cb737">
 <meta name="theme-color" content="#143a5c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -136,7 +137,7 @@ input::placeholder{color:var(--mute);opacity:.85}:focus-visible{outline:3px soli
 .note{background:var(--blue);color:var(--on);padding:10px max(16px,calc(50vw - 540px));font-size:15px}
 .top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-bottom:14px}
 .link{background:none;padding:0 4px;text-decoration:underline;text-underline-offset:4px;font-weight:400}.cta{background:var(--red);color:var(--on)}
-#mv{display:grid;place-items:center;cursor:pointer}.tools{display:flex;flex-wrap:wrap;gap:8px}
+#ver{margin-top:12px;font-size:14px;color:var(--mute)}#mv{display:grid;place-items:center;cursor:pointer}.tools{display:flex;flex-wrap:wrap;gap:8px}
 #sealbar{background:#143a5c;color:#ffd65a;border:3px solid #e2a51d;border-radius:12px;padding:12px 12px 12px 18px;margin-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;justify-content:space-between}#sealbar p{font:700 21px/1.35 var(--kai);flex:1 1 180px}#sealbar button{background:#ffd65a;color:#2b1004;font-weight:700;animation:glow 2s infinite}@keyframes glow{50%{box-shadow:0 0 0 6px #ffd65a40}}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:16px}
 .wd{padding:6px 0 8px;display:grid;justify-items:center;gap:1px;background:light-dark(#ffe08a,#42160f);border-radius:10px;font-size:14px;line-height:1.3;font-weight:400}
@@ -248,7 +249,7 @@ button[aria-pressed=true]{background:var(--red);color:var(--on)}
   <div class="album" id="album" hidden><h3>御膳圖錄</h3><div class="shots" id="shots"></div></div>
 </section>
 
-<section class="band"><div class="tools"><button id="title">登基</button><button id="bell" aria-pressed="false">鐘鼓關</button><button id="again">再開一次宮門</button><button id="push" aria-pressed="false">用膳提醒：關</button><button id="out">出宮（登出）</button><label class="btn" id="mv" hidden>搬入舊日記<input type="file" id="mvf" accept="application/json,.json" hidden></label></div></section>
+<section class="band"><div class="tools"><button id="title">登基</button><button id="bell" aria-pressed="false">鐘鼓關</button><button id="again">再開一次宮門</button><button id="push" aria-pressed="false">用膳提醒：關</button><button id="out">出宮（登出）</button><label class="btn" id="mv" hidden>搬入舊日記<input type="file" id="mvf" accept="application/json,.json" hidden></label></div><p id="ver"></p></section>
 
 <style>
 dialog{border:0;color:var(--ink)}dialog::backdrop{background:#1a0504c4}
@@ -284,6 +285,7 @@ dialog{border:0;color:var(--ink)}dialog::backdrop{background:#1a0504c4}
   <div class="acts" id="vtools"><button id="vcut"></button><button id="vpick">自己框食物</button><button id="vdel">刪掉這張</button></div></dialog>
 <dialog id="edict" aria-label="聖旨"><div class="roll"><div class="rod"></div><div class="silk" id="silk" tabindex="0"></div><div class="rod"></div><div class="seal" id="seal" aria-hidden="true"></div></div>
   <div class="acts"><button class="go" id="est">蓋玉璽</button><a class="btn" id="eline" target="_blank" rel="noopener" href="https://line.me/R/share?text=" hidden>用 LINE 傳旨</a><button id="eend" hidden>退朝</button></div></dialog>
+<button id="newver" hidden>有新版，點一下更新</button>
 <div id="toast" role="status" hidden><span id="tmsg"></span><button id="undo">收回</button></div>
 
 <style>
@@ -293,6 +295,7 @@ html{scroll-padding-top:calc(var(--top) + 10px)}
 body{padding-top:var(--top)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:var(--top);background:#143a5c;z-index:8}
 #toast{top:calc(var(--top) + 12px)}
+#newver{position:fixed;z-index:9;left:50%;bottom:calc(var(--foot) + 14px);transform:translateX(-50%);background:#ffd65a;color:#2b1004;border:3px solid #143a5c;border-radius:99px;font-weight:700;padding:0 22px;white-space:nowrap}
 body>section.band:last-of-type{padding-bottom:calc(28px + var(--foot))}
 #crown{max-height:calc(100dvh - var(--top) - var(--foot) - 24px);margin-block:auto}
 #view,#edict{padding-block:var(--top) var(--foot);box-sizing:border-box}
@@ -534,12 +537,12 @@ async function cutout(src,sel){
  const o=canvas(a.width+pad*2,a.height+pad*2),og=o.getContext('2d');for(let i=0;i<28;i++){const t=i/28*Math.PI*2;og.drawImage(wh,pad+Math.cos(t)*(pad-1),pad+Math.sin(t)*(pad-1))}og.drawImage(wh,pad,pad);og.drawImage(a,pad,pad);
  const enc=t=>new Promise(r=>o.toBlob(r,t,.88));let b=await enc('image/webp');if(b?.type!=='image/webp')b=await enc('image/png');return b}
 function carve(d,m,id,file,sel,loud){return line=line.then(async()=>{
- if(!assets||!can()||!pics(rec(d,m)).includes(id))return;work=id;if($('view').open)frame();let bad='',src='';
+ if(!assets||!can()||!pics(rec(d,m)).includes(id))return;work=id;YM.hold(1);if($('view').open)frame();let bad='',src='';
  try{src=file?URL.createObjectURL(file):YM.pic(id);const b=await cutout(src,sel);if(!b)bad='看不出主體是哪個，可以按「自己框食物」';
   else{const up=await assets.upload(b,{type:b.type}),r=rec(d,m);if(r&&pics(r).includes(id)&&can()){const was=cuts(r)[id];save(d,m,{...r,c:{...cmap(r),[id]:up.id}});if(was)purge([was]);speak('擺盤完成')}else purge([up.id],0)}}
  catch(e){console.warn('cutout',e?.message||e?.code);bad=UPERR[e?.code]||'這台裝置沒辦法摳圖，先用原圖'}
  finally{if(file)URL.revokeObjectURL(src)}
- work='';if(bad&&loud)toast(bad);vl=vl.map(v=>({...v,r:rec(v.r.date,v.r.meal)||v.r}))})}
+ work='';YM.hold(-1);if(bad&&loud)toast(bad);vl=vl.map(v=>({...v,r:rec(v.r.date,v.r.meal)||v.r}))})}
 /* 真正刪檔前留時間給「收回」，還有紀錄在用就不刪 */
 const purge=(ids,ms=9000)=>{if(ids.length&&assets)setTimeout(()=>{for(const id of ids)if(!Object.values(recs).some(r=>all4(r).includes(id)))assets.delete(id).catch(()=>{})},ms)};
 const shots=()=>Object.values(recs).filter(r=>r.s==='ate'&&NM[r.meal]&&pics(r).length).sort((a,b)=>(b.date+'dlb'.indexOf(b.meal)>a.date+'dlb'.indexOf(a.meal)?1:-1)).flatMap(r=>pics(r).map(id=>({id,r})));

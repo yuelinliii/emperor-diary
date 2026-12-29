@@ -13,6 +13,7 @@
 | `backend.js` | 登入、同步、照片、提醒、離線 |
 | `config.js` | Supabase 的網址和公開金鑰 |
 | `sw.js` | 離線打開和顯示推播 |
+| `version.txt` | 版本號，手機靠它知道有沒有新版。改完任何檔案都要跟 `index.html` 裡的 build 一起換 |
 | `subject-model.json` | 摳圖用的 U2Net-p 模型 |
 
 摳圖模型來自 [U-2-Net](https://github.com/xuebinqin/U-2-Net)（Apache License 2.0），在使用者的裝置上執行。`vendor/supabase.js` 是 supabase-js（MIT）。

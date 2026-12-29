@@ -4,7 +4,7 @@ self.YM = (() => {
   const C = self.YM_CONFIG, el = (i) => document.getElementById(i), SPAN = 7 * 86400;
   const store = { get(k, d) { try { return JSON.parse(localStorage.getItem("ym-" + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem("ym-" + k, JSON.stringify(v)); } catch {} }, del(k) { try { localStorage.removeItem("ym-" + k); } catch {} } };
   const sb = C.url && C.key ? supabase.createClient(C.url, C.key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } }) : null;
-  let role = "", open;
+  const BUILD = document.querySelector("meta[name=build]")?.content ?? ""; let role = "", open, held = 0;
   const ready = new Promise((r) => (open = r));
 
   /* ---- 登入 ---- */
@@ -130,6 +130,23 @@ self.YM = (() => {
     }
     return `搬好了，${Object.keys(j.docs).length} 筆紀錄、${P.length} 張照片。`;
   }
-  addEventListener("DOMContentLoaded", () => { form(); boot(); });
-  return { ready, pic, remind, reminding, canPush, installed, logout, bring, role: () => role, empty: () => live && !Object.keys(docs ?? {}).some((p) => p.startsWith("meals/")) };
+  /* ---- 自動更新：主畫面的 App 會凍結在背景，所以每次回到前景都問一次有沒有新版 ---- */
+  let asking = false;
+  const idle = () => !held && !document.querySelector("dialog[open], .add.busy") && !document.activeElement?.matches?.("input, textarea");
+  async function fresh() {
+    if (asking || !BUILD || document.hidden) return; asking = true;
+    try {
+      const r = await fetch("version.txt", { cache: "no-store" }), v = r.ok ? (await r.text()).trim() : "";
+      if (v && v !== BUILD) {
+        const [was, at] = store.get("tried", []); if (was === v && Date.now() - at < 60000) return; // 新檔還沒到齊就先等，避免一直重新載入
+        const go = async () => { store.set("tried", [v, Date.now()]); await (await navigator.serviceWorker?.getRegistration())?.update().catch(() => {}); location.reload(); };
+        if (idle()) return await go();
+        const b = el("newver"); b.hidden = false; b.onclick = go;
+      }
+    } catch {} finally { asking = false; }
+  }
+  document.addEventListener("visibilitychange", fresh); addEventListener("pageshow", fresh); addEventListener("online", fresh); setInterval(fresh, 120000);
+
+  addEventListener("DOMContentLoaded", () => { form(); boot(); setTimeout(fresh, 1500); const m = BUILD.match(/^\d{4}(\d\d)(\d\d)-(\d\d)(\d\d)/); if (m) el("ver").textContent = `版本 ${+m[1]}/${+m[2]} ${m[3]}:${m[4]}，有新版會自動換上`; });
+  return { hold: (n) => { held = Math.max(0, held + n); }, ready, pic, remind, reminding, canPush, installed, logout, bring, role: () => role, empty: () => live && !Object.keys(docs ?? {}).some((p) => p.startsWith("meals/")) };
 })();
