@@ -1,6 +1,6 @@
 // 讓日記可以離線打開，並顯示用膳提醒
 const MODEL = "ym-model-1"; // 摳圖模型 3MB，換版時不重抓
-const V = "ym-20261230-0034-abcb5ee9", SHELL = ["./", "config.js", "backend.js", "vendor/supabase.js", "manifest.webmanifest", "icons/icon-192.png", "icons/badge.png"];
+const V = "ym-20261230-0043-421a6366", SHELL = ["./", "config.js", "backend.js", "vendor/supabase.js", "manifest.webmanifest", "icons/icon-192.png", "icons/badge.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL.map((x) => new Request(x, { cache: "no-cache" })))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== V && x !== MODEL && x.startsWith("ym-")).map((x) => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", (e) => {

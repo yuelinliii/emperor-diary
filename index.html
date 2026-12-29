@@ -5,7 +5,7 @@
 <title>皇帝用膳日記</title>
 <meta name="description" content="宮廷風的三餐打卡日記">
 <meta name="robots" content="noindex">
-<meta name="build" content="20261230-0034-abcb5ee9">
+<meta name="build" content="20261230-0043-421a6366">
 <meta name="theme-color" content="#143a5c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -132,6 +132,13 @@ input::placeholder{color:var(--mute);opacity:.85}:focus-visible{outline:3px soli
 <div class="dishes" id="dishes"></div>
 <div id="joy" aria-hidden="true"></div>
 </header>
+<div class="fall" id="fall" data-m="sad"><svg viewBox="0 0 1600 156" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M0 0H1600V13H0Z" fill="#f6ecd0"/><path d="M0 9H1600v4H0Z" fill="#c9a24a"/><path d="M0 13H1600V28H0Z" fill="#e8ddc3"/><path d="M0 24H1600v4H0Z" fill="#b5a27a"/><path d="M0 28H1600V45H0Z" fill="#d9ceb5"/><path d="M0 41H1600v4H0Z" fill="#a89a7c"/><path d="M0 45H1600V64H0Z" fill="#c9bea6"/><path d="M0 60H1600v4H0Z" fill="#9b8f77"/><path d="M0 64H1600V85H0Z" fill="#bbb09a"/><path d="M0 81H1600v4H0Z" fill="#8d826d"/><path d="M0 85H1600V108H0Z" fill="#aca28d"/><path d="M0 104H1600v4H0Z" fill="#7f7563"/><path d="M0 108H1600V156H0Z" fill="#8f8570"/>
+    <path d="M0 0H1600V7H0Z" fill="#143a5c" opacity=".28"/><path d="M738 0H862L869 13H731Z" fill="#c22c1c"/><path d="M738 0h7L738 13h-7ZM855 0h7L869 13h-7Z" fill="#e2a51d"/><path d="M731 13H869L876 28H724Z" fill="#a51f15"/><path d="M731 13h7L731 28h-7ZM862 13h7L876 28h-7Z" fill="#e2a51d"/><path d="M724 28H876L883 45H717Z" fill="#c22c1c"/><path d="M724 28h7L724 45h-7ZM869 28h7L883 45h-7Z" fill="#e2a51d"/><path d="M717 45H883L890 64H710Z" fill="#a51f15"/><path d="M717 45h7L717 64h-7ZM876 45h7L890 64h-7Z" fill="#e2a51d"/><path d="M714 64v5M722 64v5M730 64v5M738 64v5M746 64v5M754 64v5M762 64v5M770 64v5M778 64v5M786 64v5M794 64v5M802 64v5M810 64v5M818 64v5M826 64v5M834 64v5M842 64v5M850 64v5M858 64v5M866 64v5M874 64v5M882 64v5" stroke="#e2a51d" stroke-width="2"/>
+    <path d="M664 85l9 8-5 7 8 8M950 64l-7 9 8 6-4 6M560 88l8 7-4 9M1090 66l-8 8 7 7" fill="none" stroke="#6f6654" stroke-width="2"/><path d="M640 110q-2-10-7-13M640 110q1-11 6-15M640 110q0-9 0-17M1010 110q-2-9-6-12M1010 110q2-10 7-13" fill="none" stroke="#6b7a4c" stroke-width="2.4" stroke-linecap="round"/>
+    <g transform="translate(800 92)"><g id="kneel"><ellipse cx="2" cy="56" rx="38" ry="7" fill="#5b5242" opacity=".5"/><path d="M-30 56q0-34 18-40h24q18 6 18 40Z" fill="#27415a"/><path d="M12 16q18 6 18 40H14q4-22-2-40Z" fill="#1c3146"/><rect x="-9" y="26" width="18" height="17" fill="#6d5a3a" stroke="#927b50" stroke-width="2"/><circle cx="0" cy="2" r="15" fill="#eec79c"/><path d="M6-11q12 5 7 22Q6 10 6-11Z" fill="#d9a878"/><path d="M-18-6q0-9 6-9h24q6 0 6 9-18 6-36 0Z" fill="#2a2018"/><path d="M-11-15q11-13 22 0Z" fill="#a5483c"/><circle cx="0" cy="-23" r="3" fill="#b9b2a0"/><path d="M8-14q18-4 24 8" fill="none" stroke="#4f6b5a" stroke-width="4" stroke-linecap="round"/>
+      <g class="min-face" stroke="#2a1c12" stroke-width="2" fill="none" stroke-linecap="round"><g class="m-sad"><path d="M-9 0l6 2M9 0 3 2M-4 10q4-4 8 0"/><circle cx="-6" cy="4" r="1.4" fill="#2a1c12"/><circle cx="6" cy="4" r="1.4" fill="#2a1c12"/></g><g class="m-ok"><path d="M-9 4q3-3 6 0M3 4q3-3 6 0M-4 8q4 4 8 0"/></g></g>
+      <image id="ragfood" x="-24" y="12" width="48" height="36" preserveAspectRatio="xMidYMax meet"/><path d="M-13 44h26q-3 11-13 11T-13 44Z" fill="#8a6a45" stroke="#5d4529" stroke-width="2"/><path d="M4 45l-3 5 3 3" stroke="#4a3620" stroke-width="1.6" fill="none"/></g></g></svg>
+  <button id="down" aria-label="看臣的伙食"></button><p class="murmur" id="murmur"></p></div>
 
 <style>
 .note{background:var(--blue);color:var(--on);padding:10px max(16px,calc(50vw - 540px));font-size:15px}
@@ -187,10 +194,11 @@ button[aria-pressed=true]{background:var(--red);color:var(--on)}
 </section>
 
 <style>
-.yard{background:var(--stone);color:var(--dust);--stone:light-dark(#b9af9b,#1d1a16);--dust:light-dark(#3a3124,#b5aa95);--rag:light-dark(#cbc2b0,#2a2620);--thread:light-dark(#8b8069,#5b5344);padding-block:0 26px}
-.fall{position:relative;height:236px;margin-inline:calc(-1*max(16px,50vw - 540px));background:light-dark(#8f8570,#14120f);overflow:hidden}.fall svg{position:absolute;inset:0;width:100%;height:100%}:root[data-theme=dark] .fall svg{filter:brightness(.62)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fall svg{filter:brightness(.62)}}
-.fall p{position:absolute;margin:0}.up{top:10px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#143a5c;color:#ffd65a;border:3px solid #e2a51d;border-radius:5px;padding:3px 16px 5px;font:700 19px/1.3 var(--kai)}
-.murmur{left:calc(50% + 46px);bottom:58px;max-width:calc(50% - 60px);font-size:14px;line-height:1.35;background:#f3eee2;color:#3a3124;border-radius:8px;padding:5px 10px}
+.yard{background:var(--stone);color:var(--dust);--stone:light-dark(#b9af9b,#1d1a16);--dust:light-dark(#3a3124,#b5aa95);--rag:light-dark(#cbc2b0,#2a2620);--thread:light-dark(#8b8069,#5b5344);padding-block:12px 26px}
+.fall{position:relative;height:156px;background:#8f8570;overflow:hidden}.fall svg{position:absolute;inset:0;width:100%;height:100%}:root[data-theme=dark] .fall svg{filter:brightness(.62)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fall svg{filter:brightness(.62)}}
+#down{position:absolute;left:50%;bottom:0;width:92px;height:100px;margin-left:-46px;min-height:0;padding:0;border:0;background:none}
+.fall .murmur{position:absolute;margin:0;left:calc(50% + 44px);top:74px;max-width:calc(50% - 56px);font-size:14px;line-height:1.35;background:#f3eee2;color:#3a3124;border-radius:8px;padding:5px 10px;pointer-events:none;white-space:pre-line}.fall .murmur::before{content:"";position:absolute;left:-7px;top:9px;border:5px solid transparent;border-left:0;border-right:8px solid #f3eee2}
+#kneel.bow{animation:bow .9s ease-in-out;transform-box:fill-box;transform-origin:50% 100%}@keyframes bow{0%,100%{transform:none}35%,60%{transform:translateY(5px) scaleY(.84)}}@media(prefers-reduced-motion:reduce){#kneel.bow{animation:none}}
 .min-face>g{display:none}[data-m=sad] .m-sad,[data-m=ok] .m-ok{display:block}
 .yard h2{font-size:21px;margin:18px 0 2px}.yard>p.lead{font-size:14px;margin-bottom:8px}
 .scraps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 24px}
@@ -211,13 +219,7 @@ button[aria-pressed=true]{background:var(--red);color:var(--on)}
 .mud{border:1.5px dashed var(--thread);border-radius:3px;padding:6px 8px;font-size:13px;line-height:1.4}.mud b{font-size:18px;font-weight:500}
 .moral{margin-top:12px;font-size:15px}
 </style>
-<section class="band yard" id="yard" data-m="sad">
-  <div class="fall"><svg viewBox="0 0 1600 236" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M620 0H980L1044 27H556Z" fill="#d9d1c0"/><path d="M556 21H1044v6H556Z" fill="#9d927d"/><path d="M556 27H1044L1108 54H492Z" fill="#c6bca8"/><path d="M492 48H1108v6H492Z" fill="#9d927d"/><path d="M492 54H1108L1172 81H428Z" fill="#d9d1c0"/><path d="M428 75H1172v6H428Z" fill="#9d927d"/><path d="M428 81H1172L1236 108H364Z" fill="#c6bca8"/><path d="M364 102H1236v6H364Z" fill="#9d927d"/><path d="M364 108H1236L1300 135H300Z" fill="#d9d1c0"/><path d="M300 129H1300v6H300Z" fill="#9d927d"/><path d="M300 135H1300L1364 162H236Z" fill="#c6bca8"/><path d="M236 156H1364v6H236Z" fill="#9d927d"/><path d="M236 162H1364L1428 189H172Z" fill="#d9d1c0"/><path d="M172 183H1428v6H172Z" fill="#9d927d"/><path d="M172 189H1428L1492 216H108Z" fill="#c6bca8"/><path d="M108 210H1492v6H108Z" fill="#9d927d"/><path d="M752 0H848L857 27H743Z" fill="#b0241b"/><path d="M743 27H857L866 54H734Z" fill="#96190f"/><path d="M734 54H866L875 81H725Z" fill="#b0241b"/><path d="M725 81H875L884 108H716Z" fill="#96190f"/><path d="M716 108H884L893 135H707Z" fill="#b0241b"/><path d="M0 216H1600V236H0Z" fill="#7d735f"/>
-    <g fill="#ece5d6" stroke="#9d927d" stroke-width="3"><path d="M604 0h20v34h-20ZM976 0h20v34h-20ZM540 28h20v38h-20ZM1040 28h20v38h-20ZM476 56h22v42h-22ZM1102 56h22v42h-22ZM410 84h24v46h-24ZM1166 84h24v46h-24Z"/><path d="M614 12 550 40 487 68 422 98M986 12l64 28 63 28 65 30" fill="none" stroke="#ece5d6" stroke-width="8"/></g>
-    <g transform="translate(800 160)"><ellipse cx="2" cy="56" rx="38" ry="7" fill="#5b5242" opacity=".5"/><path d="M-30 56q0-34 18-40h24q18 6 18 40Z" fill="#27415a"/><path d="M12 16q18 6 18 40H14q4-22-2-40Z" fill="#1c3146"/><rect x="-9" y="26" width="18" height="17" fill="#6d5a3a" stroke="#927b50" stroke-width="2"/><circle cx="0" cy="2" r="15" fill="#eec79c"/><path d="M6-11q12 5 7 22Q6 10 6-11Z" fill="#d9a878"/><path d="M-18-6q0-9 6-9h24q6 0 6 9-18 6-36 0Z" fill="#2a2018"/><path d="M-11-15q11-13 22 0Z" fill="#a5483c"/><circle cx="0" cy="-23" r="3" fill="#b9b2a0"/><path d="M8-14q18-4 24 8" fill="none" stroke="#4f6b5a" stroke-width="4" stroke-linecap="round"/>
-      <g class="min-face" stroke="#2a1c12" stroke-width="2" fill="none" stroke-linecap="round"><g class="m-sad"><path d="M-9 0l6 2M9 0 3 2M-4 10q4-4 8 0"/><circle cx="-6" cy="4" r="1.4" fill="#2a1c12"/><circle cx="6" cy="4" r="1.4" fill="#2a1c12"/></g><g class="m-ok"><path d="M-9 4q3-3 6 0M3 4q3-3 6 0M-4 8q4 4 8 0"/></g></g>
-      <image id="ragfood" x="-24" y="12" width="48" height="36" preserveAspectRatio="xMidYMax meet"/><path d="M-13 44h26q-3 11-13 11T-13 44Z" fill="#8a6a45" stroke="#5d4529" stroke-width="2"/><path d="M4 45l-3 5 3 3" stroke="#4a3620" stroke-width="1.6" fill="none"/></g></svg>
-    <p class="up" id="up">皇上在上</p><p class="murmur" id="murmur"></p></div>
+<section class="band yard" id="yard">
   <h2>臣的伙食</h2><p class="lead" id="lead"></p>
   <div class="scraps" id="scraps"></div>
   <div class="rags" id="rags" hidden><h3>臣的粗食簿</h3><div id="ragl"></div></div>
@@ -635,11 +637,12 @@ function rag(r,id,n,flat){const c=cuts(r)[id],u=YM.pic(c||id),b=document.createE
 function ragbook(){const L=shots('s').filter(x=>String(x.r.date).startsWith(mon)),k=L.map(x=>x.id+x.r.date+x.r.meal+(cuts(x.r)[x.id]||'')+(x.r.j||'')).join();$('rags').hidden=!L.length;
  const T=[...M].reverse().map(([m])=>srec(sel,m)).find(r=>r&&Object.keys(cuts(r)).length),u=T?YM.pic(Object.values(cuts(T))[0]):'';if($('ragfood').getAttribute('href')!==u){if(u)$('ragfood').setAttribute('href',u);else $('ragfood').removeAttribute('href')}
  if(rkey===k)return;rkey=k;$('ragl').replaceChildren(...L.map(({id,r})=>{const f=document.createElement('figure'),t=document.createElement('span');t.textContent=`${+r.date.slice(8)}日 ${FOOD[r.meal]}`;f.append(rag(r,id,t.textContent,1),t);if(PI[r.j]){const p=document.createElement('span');p.className='pi';p.textContent=PI[r.j];f.append(p)}return f}))}
+$('down').onclick=()=>$('yard').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 function staff(){
  const t=now(),c=cur(),isT=sel===t,a=scnt(sel,'ate'),ke=st(sel,c)==='ate',me=sst(sel,c)==='ate';
- $('yard').dataset.m=isT?(me?'ok':'sad'):a?'ok':'sad';
- $('up').textContent=(str(info.who,10).trim()||'皇上')+'在上';
- $('murmur').textContent=!ready?'臣在':a===3?'臣今天也吃飽了':!isT?(a?`那天臣吃了${cn(a)}餐`:'那天沒人記得臣'):me?(ke?'謝主隆恩':'臣僭越，先吃了'):sst(sel,c)==='skip'?'臣下餐補上':ke?'皇上用完了，換臣吃':'皇上不急，臣餓了';
+ const ks=st(sel,c),kf=cnt(sel,'ate')===3,ms=sst(sel,c);$('fall').dataset.m=isT?(me?'ok':'sad'):a?'ok':'sad';
+ const mur=!ready?'臣在':!isT?(a?`那天臣吃了${cn(a)}餐`:'那天沒人記得臣'):kf&&a===3?'臣也吃飽了\n謝主隆恩':ke?(me?'謝主隆恩':ms==='skip'?'臣下餐補上':'皇上用完了，換臣吃'):ks==='skip'?(me?'皇上保重，下餐要吃':'下餐臣陪皇上補上'):a===3?'臣吃飽了，皇上快用膳':me?'臣僭越，先吃了':ms==='skip'?'臣下餐補上':'皇上不急，臣餓了';
+ if($('murmur').textContent!==mur){$('murmur').textContent=mur;$('down').setAttribute('aria-label',mur.replace('\n','，')+'。看臣的伙食');$('kneel').classList.remove('bow');void $('fall').offsetWidth;$('kneel').classList.add('bow')}
  $('lead').textContent=mine()?'沒有傳膳，也沒有試毒，自己盛、自己記。':'皇上可以看看底下的人吃什麼，順手批一筆。';
  const k=[sel,mine(),ready,!!assets,sup,JSON.stringify(M.map(([m])=>srec(sel,m)||0))].join('|');
  if(k!==skey&&!(document.activeElement?.closest?.('#scraps')&&document.activeElement.type==='text')){skey=k;
