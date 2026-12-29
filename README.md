@@ -4,6 +4,7 @@
 
 - 網頁放在 GitHub Pages，紀錄和照片放在 Supabase。這個專案裡沒有任何個人資料。
 - 要用腰牌碼登入才讀得到、寫得進資料，權限規則在 `supabase/migrations/0001_init.sql`。
+- 臣子也能記自己的伙食，存成 `staff/日期-餐`，皇上可以批「賞、知道了、寒酸」。
 - 用膳提醒由資料庫排程呼叫 `supabase/functions/remind`。時間寫在 `0001_init.sql` 最後，用的是 UTC，台北要加 8 小時。
 
 | 檔案 | 用途 |

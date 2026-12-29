@@ -187,6 +187,39 @@ button[aria-pressed=true]{background:var(--red);color:var(--on)}
 </section>
 
 <style>
+.yard{background:var(--stone);color:var(--dust);--stone:light-dark(#b9af9b,#1d1a16);--dust:light-dark(#3a3124,#b5aa95);--rag:light-dark(#cbc2b0,#2a2620);--thread:light-dark(#8b8069,#5b5344);padding-block:0 26px}
+.fall{position:relative;height:236px;margin-inline:calc(-1*max(16px,50vw - 540px));background:light-dark(#8f8570,#14120f);overflow:hidden}.fall svg{position:absolute;inset:0;width:100%;height:100%}:root[data-theme=dark] .fall svg{filter:brightness(.62)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fall svg{filter:brightness(.62)}}
+.fall p{position:absolute;margin:0}.up{top:10px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#143a5c;color:#ffd65a;border:3px solid #e2a51d;border-radius:5px;padding:3px 16px 5px;font:700 19px/1.3 var(--kai)}
+.murmur{left:calc(50% + 46px);bottom:58px;max-width:calc(50% - 60px);font-size:14px;line-height:1.35;background:#f3eee2;color:#3a3124;border-radius:8px;padding:5px 10px}
+.min-face>g{display:none}[data-m=sad] .m-sad,[data-m=ok] .m-ok{display:block}
+.yard h2{font-size:21px;margin:18px 0 2px}.yard>p.lead{font-size:14px;margin-bottom:8px}
+.scraps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 24px}
+.scrap{border-top:1.5px dashed var(--thread);padding:10px 0;display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:6px 10px;align-items:center;align-content:start}.scrap svg{width:38px;height:30px}
+.scrap b{font-weight:500;font-size:16px}.scrap small{display:block;font-size:13px;line-height:1.4}.scrap .do{display:flex;gap:6px}
+.yard button,.yard .pic{background:var(--rag);border:1.5px solid var(--thread);border-radius:3px;font-size:15px;font-weight:400;padding:0 12px;color:inherit}.yard button[aria-pressed=true]{background:light-dark(#6f644e,#7a6f58);color:#fff}
+.scrap .more2{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.scrap input[type=text]{flex:1 1 150px;width:auto;height:44px;border-radius:3px;border-color:var(--thread);background:var(--rag);color:inherit}
+.yard .pic{position:relative;min-height:44px;display:grid;place-items:center;cursor:pointer}.yard .pic input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.yard .shot{padding:0;width:56px;height:56px;min-height:0;overflow:hidden}.yard .shot img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.5) saturate(.45) contrast(.9)}.yard .shot.big{width:100%;height:auto;flex-basis:100%}
+.pi{color:light-dark(#b3150d,#ff7d66);font:700 20px/1.2 var(--kai);transform:rotate(-3deg);display:inline-block}.scrap .pi{padding-inline:4px}
+.gulf{display:grid;grid-template-columns:minmax(0,1fr) 104px;margin-top:20px;align-items:end;gap:12px}
+.sky{background:#f7c325;color:#2b1004;border:6px solid #e2a51d;outline:3px solid #a91d17;outline-offset:-3px;border-radius:12px;padding:16px 18px 18px;font-family:var(--kai);font-weight:700}.sky b{display:block;font-size:clamp(64px,17vw,116px);line-height:1;color:#a91d17}.sky span{font-size:clamp(20px,4.6vw,28px);line-height:1.3;display:block;overflow-wrap:anywhere}
+.mud{border:1.5px dashed var(--thread);border-radius:3px;padding:6px 8px;font-size:13px;line-height:1.4}.mud b{font-size:18px;font-weight:500}
+.moral{margin-top:12px;font-size:15px}
+</style>
+<section class="band yard" id="yard" data-m="sad">
+  <div class="fall"><svg viewBox="0 0 1600 236" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M620 0H980L1044 27H556Z" fill="#d9d1c0"/><path d="M556 21H1044v6H556Z" fill="#9d927d"/><path d="M556 27H1044L1108 54H492Z" fill="#c6bca8"/><path d="M492 48H1108v6H492Z" fill="#9d927d"/><path d="M492 54H1108L1172 81H428Z" fill="#d9d1c0"/><path d="M428 75H1172v6H428Z" fill="#9d927d"/><path d="M428 81H1172L1236 108H364Z" fill="#c6bca8"/><path d="M364 102H1236v6H364Z" fill="#9d927d"/><path d="M364 108H1236L1300 135H300Z" fill="#d9d1c0"/><path d="M300 129H1300v6H300Z" fill="#9d927d"/><path d="M300 135H1300L1364 162H236Z" fill="#c6bca8"/><path d="M236 156H1364v6H236Z" fill="#9d927d"/><path d="M236 162H1364L1428 189H172Z" fill="#d9d1c0"/><path d="M172 183H1428v6H172Z" fill="#9d927d"/><path d="M172 189H1428L1492 216H108Z" fill="#c6bca8"/><path d="M108 210H1492v6H108Z" fill="#9d927d"/><path d="M752 0H848L857 27H743Z" fill="#b0241b"/><path d="M743 27H857L866 54H734Z" fill="#96190f"/><path d="M734 54H866L875 81H725Z" fill="#b0241b"/><path d="M725 81H875L884 108H716Z" fill="#96190f"/><path d="M716 108H884L893 135H707Z" fill="#b0241b"/><path d="M0 216H1600V236H0Z" fill="#7d735f"/>
+    <g fill="#ece5d6" stroke="#9d927d" stroke-width="3"><path d="M604 0h20v34h-20ZM976 0h20v34h-20ZM540 28h20v38h-20ZM1040 28h20v38h-20ZM476 56h22v42h-22ZM1102 56h22v42h-22ZM410 84h24v46h-24ZM1166 84h24v46h-24Z"/><path d="M614 12 550 40 487 68 422 98M986 12l64 28 63 28 65 30" fill="none" stroke="#ece5d6" stroke-width="8"/></g>
+    <g transform="translate(800 160)"><ellipse cx="2" cy="56" rx="38" ry="7" fill="#5b5242" opacity=".5"/><path d="M-30 56q0-34 18-40h24q18 6 18 40Z" fill="#27415a"/><path d="M12 16q18 6 18 40H14q4-22-2-40Z" fill="#1c3146"/><rect x="-9" y="26" width="18" height="17" fill="#6d5a3a" stroke="#927b50" stroke-width="2"/><circle cx="0" cy="2" r="15" fill="#eec79c"/><path d="M6-11q12 5 7 22Q6 10 6-11Z" fill="#d9a878"/><path d="M-18-6q0-9 6-9h24q6 0 6 9-18 6-36 0Z" fill="#2a2018"/><path d="M-11-15q11-13 22 0Z" fill="#a5483c"/><circle cx="0" cy="-23" r="3" fill="#b9b2a0"/><path d="M8-14q18-4 24 8" fill="none" stroke="#4f6b5a" stroke-width="4" stroke-linecap="round"/>
+      <g class="min-face" stroke="#2a1c12" stroke-width="2" fill="none" stroke-linecap="round"><g class="m-sad"><path d="M-9 0l6 2M9 0 3 2M-4 10q4-4 8 0"/><circle cx="-6" cy="4" r="1.4" fill="#2a1c12"/><circle cx="6" cy="4" r="1.4" fill="#2a1c12"/></g><g class="m-ok"><path d="M-9 4q3-3 6 0M3 4q3-3 6 0M-4 8q4 4 8 0"/></g></g>
+      <path d="M-13 44h26q-3 11-13 11T-13 44Z" fill="#8a6a45" stroke="#5d4529" stroke-width="2"/><path d="M4 45l-3 5 3 3" stroke="#4a3620" stroke-width="1.6" fill="none"/></g></svg>
+    <p class="up" id="up">皇上在上</p><p class="murmur" id="murmur"></p></div>
+  <h2>臣的伙食</h2><p class="lead" id="lead"></p>
+  <div class="scraps" id="scraps"></div>
+  <div class="gulf"><div class="sky"><span id="kname"></span><b id="kn">0</b><span id="kl"></span></div><div class="mud"><b id="mn">0</b> 餐<br><span id="ml"></span></div></div>
+  <p class="moral" id="moral"></p>
+</section>
+
+<style>
 .month{background:var(--paper)}.nav{display:flex;gap:8px}.nav button{width:44px;padding:0;font-size:20px;line-height:1;background:var(--red);color:var(--on)}
 .mgrid{display:grid;gap:28px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
@@ -347,7 +380,7 @@ function draw(){
   const l=q==='ate'?(tm?tm+' 吃了':'吃了'):q==='skip'?'沒吃':!can()?'還沒記':!isT?'點蓋子補記':m===c?'點蓋子打卡':due(sel,m)?'還沒記':'還沒到';
   b.querySelector('span').textContent=l;b.setAttribute('aria-label',n+'，'+l);
  }
- week();panel();photos();cal();stats();album();memo();sealbar();
+ week();panel();photos();cal();stats();album();memo();sealbar();staff();
 }
 let wk='';
 function week(){
@@ -563,6 +596,53 @@ G.onclick=()=>{if(!$('crown').open&&!$('edict').open)openG()};
 function arrive(){if(came||!((ready&&got)||lock))return;came=true;if(!G.hidden&&can()&&!info.crowned&&YM.role()==='king'){$('gbig').textContent='吉時已到';$('gsub').textContent=`恭請${str(info.who,10).trim()||'新君'}登基`;setTimeout(()=>crown(),reduce.matches?0:900)}else enter()}
 setTimeout(()=>{if(!came){came=true;enter()}},5000);
 
+/* 臣子的伙食：沒有傳膳、沒有金盤、照片只有素色 */
+const FOOD={b:'早飯',l:'午飯',d:'晚飯'}, PI={shang:'賞',zhi:'知道了',han:'寒酸'};
+const POST=[[0,'無品，燒火雜役'],[3,'從九品，洗碗官'],[7,'正七品，傳菜官'],[14,'從五品，試毒官'],[30,'正三品，御膳房總管'],[60,'從一品，太子太保'],[100,'正一品，告老還鄉']];
+const crock=q=>`<svg viewBox="0 0 38 30" aria-hidden="true"><path d="M4 11h30q-2 16-15 16T4 11Z" fill="#8a6a45" stroke="#5d4529" stroke-width="1.6"/><path d="M27 12l-4 6 4 4-2 4" fill="none" stroke="#3d2c18" stroke-width="1.4"/>${q==='ate'?'<path d="M8 11q11-9 22 0Z" fill="#e8dfc9"/>':q==='skip'?'<path d="M9 6l20 0" stroke="#8b8069" stroke-width="1.6" stroke-dasharray="2 3"/>':''}</svg>`;
+let sr={},sup='',big='',skey='',sdt=0,sdraft=null;
+const mine=()=>YM.role()==='min', srec=(d,m)=>sr[d+'-'+m], sst=(d,m)=>srec(d,m)?.s||'', scnt=(d,q)=>M.filter(([m])=>sst(d,m)===q).length;
+const spic=r=>pics(r)[0]||'';
+function ssave(d,m,next){const k=d+'-'+m,old=sr[k];if(next)sr[k]={date:d,meal:m,s:next.s,at:str(next.at,5),t:str(next.t,60),j:PI[next.j]?next.j:'',...(spic(next)?{p:[spic(next)]}:{})};else delete sr[k];
+ put('staff/'+k,next?sr[k]:null,()=>{if(old)sr[k]=old;else delete sr[k]});draw();return()=>{sdraft=null;ssave(d,m,old&&{...old})}}
+function sflush(){clearTimeout(sdt);if(!sdraft)return;const{d,m,v}=sdraft;sdraft=null;const r=srec(d,m);if(r&&str(r.t,60)!==v.trim())ssave(d,m,{...r,t:v.trim()})}
+const sgone=id=>{if(id&&assets)setTimeout(()=>{if(!Object.values(sr).some(r=>spic(r)===id))assets.delete(id).catch(()=>{})},9000)};
+const runs=f=>{let d=now(),n=0;if(!f(d))d=shift(d,-1);while(f(d)){n++;d=shift(d,-1)}return n};
+const longest=S=>{let k=0,p='',b=0;for(const x of [...new Set(S)].sort()){k=p&&shift(p,1)===x?k+1:1;p=x;b=Math.max(b,k)}return b};
+function staff(){
+ const t=now(),c=cur(),isT=sel===t,a=scnt(sel,'ate'),ke=st(sel,c)==='ate',me=sst(sel,c)==='ate';
+ $('yard').dataset.m=isT?(me?'ok':'sad'):a?'ok':'sad';
+ $('up').textContent=(str(info.who,10).trim()||'皇上')+'在上';
+ $('murmur').textContent=!ready?'臣在':a===3?'臣今天也吃飽了':!isT?(a?`那天臣吃了${cn(a)}餐`:'那天沒人記得臣'):me?(ke?'謝主隆恩':'臣僭越，先吃了'):sst(sel,c)==='skip'?'臣下餐補上':ke?'皇上用完了，換臣吃':'皇上不急，臣餓了';
+ $('lead').textContent=mine()?'沒有傳膳，也沒有試毒，自己盛、自己記。':'皇上可以看看底下的人吃什麼，順手批一筆。';
+ const k=[sel,mine(),ready,!!assets,sup,big,JSON.stringify(M.map(([m])=>srec(sel,m)||0))].join('|');
+ if(k!==skey&&!(document.activeElement?.closest?.('#scraps')&&document.activeElement.type==='text')){skey=k;
+  $('scraps').replaceChildren(...M.map(([m])=>{
+   const r=srec(sel,m)||{},q=r.s||'',n=FOOD[m],on=can(),E=(tag,o={},...k)=>{const e=Object.assign(document.createElement(tag),o);e.append(...k);return e};
+   const box=E('div',{className:'scrap'});box.innerHTML=crock(q);
+   const at=str(r.at,5),say=q==='ate'?(at?at+' 扒完了':'扒完了'):q==='skip'?'餓著':isT&&!due(sel,m)?'還沒輪到':'沒人管';
+   const note=!mine()&&str(r.t,60)?`${say}，${str(r.t,60)}`:say;box.append(E('div',{},E('b',{textContent:n}),E('small',{textContent:note})));
+   const btn=(x,f,p)=>{const b=E('button',{textContent:x,disabled:!on,onclick:f});if(p!==undefined)b.setAttribute('aria-pressed',p);return b};
+   if(mine()){box.append(E('div',{className:'do'},btn('吃了',()=>smark(m,'ate'),q==='ate'),btn('沒吃',()=>smark(m,'skip'),q==='skip')))}
+   else box.append(E('div',{className:'do'}));
+   const more=E('div',{className:'more2'}),id=spic(r);
+   if(q&&mine()){const i=E('input',{type:'text',maxLength:60,value:str(r.t,60),placeholder:q==='ate'?'吃了什麼粗茶淡飯':'為什麼沒吃',autocomplete:'off',disabled:!on});i.id='st-'+m;i.setAttribute('aria-label',n+'內容');i.oninput=()=>{sdraft={d:sel,m,v:i.value};clearTimeout(sdt);sdt=setTimeout(sflush,900)};i.onblur=()=>{sflush();setTimeout(draw)};i.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)i.blur()};more.append(i)}
+   if(id){const g=new Image();g.src=YM.pic(id);g.alt=n+'照片';const b=E('button',{className:'shot'+(big===id?' big':''),onclick:()=>{big=big===id?'':id;draw()}},g);b.setAttribute('aria-label',n+'照片，點一下放大或縮小');more.append(b)}
+   if(q==='ate'&&mine()&&assets&&on){if(sup===sel+m)more.append(E('span',{textContent:'照片傳送中'}));else{const f=E('input',{type:'file',accept:'image/*'});f.id='sf-'+m;f.setAttribute('aria-label',n+'拍照');f.onchange=()=>stake(m,f.files[0]);more.append(E('label',{className:'pic'},id?'換照片':'拍照',f))}}
+   if(q&&mine())more.append(btn('清除',()=>{sdraft=null;sgone(spic(r));toast(n+'清掉了',ssave(sel,m,null))}));
+   if(q==='ate'&&!mine())for(const[j,x]of Object.entries(PI))more.append(btn(x,()=>ssave(sel,m,{...srec(sel,m),j:r.j===j?'':j}),r.j===j));
+   if(PI[r.j])more.append(E('span',{className:'pi',textContent:mine()?'御批：'+PI[r.j]:'已批'}));
+   if(more.childNodes.length)box.append(more);return box}))}
+ const inM=(o,q)=>Object.values(o).filter(r=>r.s===q&&String(r.date).startsWith(mon)).length,kn=inM(recs,'ate'),mn=inM(sr,'ate'),days=o=>Object.values(o).filter(r=>r.s==='ate').map(r=>String(r.date));
+ $('kname').textContent=full();$('kn').textContent=kn;$('kl').textContent=`${+mon.slice(5)}月御膳，連續 ${runs(d=>cnt(d,'ate'))} 天`;
+ $('mn').textContent=mn;$('ml').textContent=`連續 ${runs(d=>scnt(d,'ate'))} 天，${POST.findLast(x=>x[0]<=longest(days(sr)))[1]}`;
+ $('moral').textContent=!kn&&!mn?'君臣都還沒開伙。':kn>mn?`皇上比臣多吃了 ${kn-mn} 餐，天經地義。`:kn<mn?`臣竟比皇上多吃 ${mn-kn} 餐，成何體統，請皇上快吃。`:'君臣吃得一樣多，臣惶恐。'}
+function smark(m,s){if(!can()||sst(sel,m)===s)return;sflush();sgone(spic(srec(sel,m)));const n=FOOD[m],back=ssave(sel,m,{s,at:s==='ate'&&sel===now()&&m===cur()?clock():'',t:''});toast(s==='ate'?(scnt(sel,'ate')===3?'三餐都吃了，沒人頒旨':n+'記好了，沒人通報'):n+'記為沒吃',back)}
+async function stake(m,f){if(!f||!assets||!can())return;const d=sel;sup=d+m;draw();let bad='';
+ try{const b=await shrink(f).catch(()=>{bad='這張照片讀不了，換成 JPG 或 PNG 試試';throw 0}),up=await assets.upload(b,{type:'image/jpeg'}),r=srec(d,m);sup='';if(r?.s==='ate'){sgone(spic(r));ssave(d,m,{...r,p:[up.id]})}else assets.delete(up.id).catch(()=>{})}
+ catch(e){bad=bad||UPERR[e?.code]||'照片沒有傳成功，請再試一次'}
+ sup='';draw();if(bad)toast(bad)}
+
 const RO='你目前只能看，不能打卡。請重新登入再試。';
 
 /* 存檔：一餐一份文件，同一份依序寫入 */
@@ -587,7 +667,7 @@ function mark(s,t=''){
  setTimeout(()=>{if(s!=='ate'||!riting||riting===id)toast(s!=='ate'?n+'記為沒吃':cnt(sel,'ate')===3?'三膳俱全，可以用印了':n+'記好了',back)},s==='ate'?2750:0);
 }
 const choose=m=>{flush();document.activeElement===$('txt')&&$('txt').blur();meal=m;react='';draw()};
-const goto=d=>{flush();sel=d;mon=d.slice(0,7);meal=first(d);react='';draw()};
+const goto=d=>{flush();sflush();big='';sel=d;mon=d.slice(0,7);meal=first(d);react='';draw()};
 const see=e=>e.scrollIntoView({block:'start',behavior:reduce.matches?'auto':'smooth'});
 
 for(const[m]of M)$('dish-'+m).onclick=()=>{const go=!st(sel,m)&&due(sel,m);choose(m);if(go)mark('ate');setTimeout(()=>$('chips').scrollIntoView({block:'nearest',behavior:reduce.matches?'auto':'smooth'}),go?2300:200)};
@@ -600,7 +680,7 @@ $('time').onchange=e=>{const r=rec(sel,meal);if(r&&can())save(sel,meal,{...r,at:
 $('vs').onclick=e=>{const v=e.target.dataset.v,r=rec(sel,meal);if(!v||!r||!can())return;const x=r.v===v?'':v;if(x)speak({good:'賞御廚',ok:'尚可',bad:'撤下去'}[x]);save(sel,meal,{...r,v:x})};
 $('week').onclick=e=>{const b=e.target.closest('.wd');if(b)goto(b.dataset.d)};
 $('cal').onclick=e=>{const b=e.target.closest('.day');if(b&&!b.disabled){goto(b.dataset.d);see($('desk'))}};
-const mshift=n=>{const[y,m]=mon.split('-').map(Number);mon=key(new Date(y,m-1+n,1)).slice(0,7);cal();stats();album()};
+const mshift=n=>{const[y,m]=mon.split('-').map(Number);mon=key(new Date(y,m-1+n,1)).slice(0,7);cal();stats();album();staff()};
 $('mprev').onclick=()=>mshift(-1);$('mnext').onclick=()=>mshift(1);
 $('kinds').onclick=e=>{const k=e.target.dataset.k;if(k){kind=k;memo()}};$('swap').onclick=()=>{pick++;memo()};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('fold').textContent);toast('複製好了，去貼給他')}catch{const r=document.createRange();r.selectNodeContents($('fold'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('已經幫你選起來，請手動複製')}};
@@ -620,6 +700,7 @@ async function connect(){
   const live=ready&&M.find(([m])=>{const k=now()+'-'+m;return n[k]&&!recs[k]&&!own[k]});
   recs=n;if(!s.metadata.fromCache){clearTimeout(slow);if(!ready){ready=true;if(!lock)note('');if(!hold)meal=first(sel)}}draw();arrive();
   if(live)toast(`${who()}的${live[1]}剛剛記上了`)},()=>stop('膳檔連線中斷了，請重新打開這個頁面。'));
+ db.collection('staff').orderBy('date','desc').limit(1000).onSnapshot(s=>{const n={};for(const d of s.docs){const r=d.data();if(/^\d{4}-\d\d-\d\d-[bld]$/.test(d.id)&&(r?.s==='ate'||r?.s==='skip'))n[d.id]={...r}}for(const k of new Set([...Object.keys(n),...Object.keys(sr)]))if(pend['staff/'+k]){if(sr[k])n[k]=sr[k];else delete n[k]}sr=n;draw()},()=>{});
  db.doc('court/info').onSnapshot(s=>{if(pend['court/info'])return;info=s.exists?{...s.data()}:{};if(!s.metadata.fromCache)got=true;draw();arrive();if(keep&&can()){crown(keep);keep=null}},()=>{got=true;arrive()});
 }
 let hold=false,keep=null;
